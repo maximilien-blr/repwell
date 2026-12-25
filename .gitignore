@@ -1,0 +1,25 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+
+# Local-only files and personal exports
+Modelfile.test
+.env
+.env.*
+*.pem
+*.key
+repwell-*.json
+*backup*.json
+*.log
+.tools/
+*.tmp
+*.bak
+*.pfx
+*.p12
+.npmrc
+*.json
+!package.json
+!package-lock.json
+!tsconfig*.json

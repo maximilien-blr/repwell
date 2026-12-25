@@ -17,14 +17,14 @@ export function Body({ counts }: { counts: Record<string, number> }) {
   const max = Math.max(1, ...Object.values(counts));
   return (
     <svg viewBox="0 0 90 145" aria-label="Muscle map" role="img">
-      <circle cx="45" cy="10" r="9" fill="#bbc8dd" />
+      <circle cx="45" cy="10" r="9" fill="var(--head)" />
       {[0, 1].map((side) => (
         <g key={side} transform={side ? "translate(90 0) scale(-1 1)" : ""}>
           {shapes.map((path, i) => (
             <path
               key={i}
               d={path}
-              fill={counts[muscles[i]] ? "#155aea" : "#cbd5e5"}
+              fill={counts[muscles[i]] ? "var(--blue)" : "var(--muscle)"}
               opacity={
                 counts[muscles[i]]
                   ? 0.45 + (0.55 * counts[muscles[i]]) / max

@@ -1,4 +1,5 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { ask, inform } from "./dialog";
+import { useState, useEffect, useRef } from "react";
 import { House, Dumbbell, UserRound, ChevronLeft } from "lucide-react";
 import { brand } from "./config/brand";
 import { blank, copy, newBlock, type Session, type Data } from "./types";
@@ -82,11 +83,11 @@ function Shell({ demo, swap }: { demo: boolean; swap: () => void }) {
     setMode(m);
     go("Log");
   }
-  function discard() {
+  async function discard() {
     if (
-      !confirm(
+      !(await ask(
         mode === "edit" ? "Discard your changes?" : "Discard this workout?",
-      )
+      ))
     )
       return;
     if (mode === "edit" || save({ active: null, timer: null })) root("Home");
@@ -98,7 +99,7 @@ function Shell({ demo, swap }: { demo: boolean; swap: () => void }) {
         !w.items.length ||
         w.items.some((i) => !i.sets.length || i.sets.some((s) => !s.reps))
       )
-        return alert(
+        return inform(
           "Add a name and at least one set with repetitions per exercise.",
         );
       if (save({ routines: [w, ...d.routines.filter((x) => x.id !== w.id)] }))
@@ -177,9 +178,9 @@ function Shell({ demo, swap }: { demo: boolean; swap: () => void }) {
         <Logger
           {...{ w, d, mode, change, finish, notify, discard }}
           detail={show}
-          close={() => {
+          close={async () => {
             if (mode === "live") root("Workout");
-            else if (confirm("Leave without saving changes?")) back();
+            else if (await ask("Leave without saving changes?")) back();
           }}
           pick={(x) => {
             setReplace(x);
@@ -216,8 +217,8 @@ function Shell({ demo, swap }: { demo: boolean; swap: () => void }) {
           </button>
           <button
             className="wide danger"
-            onClick={() =>
-              confirm("Delete workout permanently?") &&
+            onClick={async () =>
+              (await ask("Delete workout permanently?")) &&
               save({ workouts: d.workouts.filter((x) => x !== detail) }) &&
               root("Home")
             }

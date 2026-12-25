@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { ask } from "./dialog";
+import { useState } from "react";
 import {
   ChevronRight,
   ChartNoAxesColumn,
@@ -232,9 +233,9 @@ function Measurements({ d, save }: ProfileProps) {
           </button>
           <button
             className="danger"
-            onClick={() => {
+            onClick={async () => {
               if (
-                confirm("Remove measurement?") &&
+                (await ask("Remove measurement?")) &&
                 save({ weights: d.weights.filter((i) => i !== x) })
               )
                 index(-1);

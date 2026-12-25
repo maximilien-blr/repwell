@@ -39,26 +39,39 @@ export function Chart({
       {rows.some((r) => r[key]) ? (
         <ResponsiveContainer width="100%" height={185}>
           <BarChart data={rows}>
-            <CartesianGrid vertical={false} stroke="#eef1f7" />
+            <CartesianGrid vertical={false} stroke="var(--line)" />
             <XAxis
               dataKey="name"
               minTickGap={18}
+              stroke="var(--muted)"
               tickLine={false}
               axisLine={false}
               fontSize={11}
             />
             <YAxis
               width={47}
+              stroke="var(--muted)"
               tickLine={false}
               axisLine={false}
               fontSize={11}
               tickFormatter={(v) => num(v)}
             />
-            <Tooltip formatter={(v) => num(Number(v))} />
+            <Tooltip
+              cursor={{ fill: "var(--tint)" }}
+              contentStyle={{
+                background: "var(--field)",
+                border: "1px solid var(--line)",
+                borderRadius: 12,
+                color: "var(--ink)",
+              }}
+              labelStyle={{ color: "var(--ink)" }}
+              itemStyle={{ color: "var(--blue)" }}
+              formatter={(v) => num(Number(v))}
+            />
             <Bar
               name={options[key]}
               dataKey={key}
-              fill="#2360ed"
+              fill="var(--blue)"
               radius={[5, 5, 2, 2]}
               maxBarSize={32}
             />

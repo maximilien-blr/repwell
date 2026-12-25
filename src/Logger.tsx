@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { ask } from "./dialog";
+import { useState } from "react";
 import { Check, ChevronDown, Ellipsis, Plus, Trash2 } from "lucide-react";
 import { type Session, type Data, type Block, kinds, newBlock } from "./types";
 import { clock, num, totals, previous, records } from "./math";
@@ -128,8 +129,8 @@ export function Logger({
                   ↓ Down
                 </button>
                 <button
-                  onClick={() => {
-                    if (confirm("Replace exercise and reset its sets?"))
+                  onClick={async () => {
+                    if (await ask("Replace exercise and reset its sets?"))
                       pick(item.id);
                   }}
                 >
@@ -137,8 +138,8 @@ export function Logger({
                 </button>
                 <button
                   className="danger"
-                  onClick={() =>
-                    confirm("Remove exercise?") &&
+                  onClick={async () =>
+                    (await ask("Remove exercise?")) &&
                     change({ ...w, items: w.items.filter((i) => i !== item) })
                   }
                 >
@@ -242,8 +243,8 @@ export function Logger({
                   )}
                   <button
                     aria-label="Remove set"
-                    onClick={() => {
-                      if (!s.done || confirm("Remove completed set?"))
+                    onClick={async () => {
+                      if (!s.done || (await ask("Remove completed set?")))
                         update({ sets: item.sets.filter((x) => x !== s) });
                     }}
                   >

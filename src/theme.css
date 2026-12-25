@@ -1,0 +1,52 @@
+:root {
+  --blue: #1956de;
+  --ink: #14213a;
+  --muted: #596981;
+  --card: white;
+  --field: #edf1f8;
+  --line: #e6eaf2;
+  --tint: #e5edff;
+  --danger: #c62a40;
+  --gold: #895600;
+  --medal: #bd7800;
+  --head: #bbc8dd;
+  --muscle: #cbd5e5;
+  --badge: #eff4ff;
+  --done: #d7f8e6;
+  --checked: #087843;
+  --completed: #ffffff80;
+  --timer: #102858;
+  --notice: #112448;
+  --onAccent: #ffffff;
+  --onCheck: #ffffff;
+  --heroStart: #11234e;
+  --heroEnd: #1447b5;
+  --glow: #839aff;
+  --shadow: 0 3px 14px #253c6607, 0 0 0 1px #182f5608;
+}
+:root[data-theme="dark"] {
+  --blue: #409cff;
+  --ink: #f5f5f7;
+  --muted: #9ca3af;
+  --card: #16181d;
+  --field: #24272e;
+  --line: #30343d;
+  --tint: #142943;
+  --danger: #ff838f;
+  --gold: #ffd36b;
+  --medal: #ffcc57;
+  --head: #667289;
+  --muscle: #48546a;
+  --badge: #202939;
+  --done: #103627;
+  --checked: #50df99;
+  --completed: #1c4837;
+  --timer: #102441;
+  --notice: #203655;
+  --onAccent: #061324;
+  --onCheck: #062619;
+  --heroStart: #101c34;
+  --heroEnd: #103a85;
+  --glow: #315d9e;
+  --shadow: 0 0 0 1px #ffffff08;
+}

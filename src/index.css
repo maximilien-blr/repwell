@@ -3,10 +3,8 @@
 @tailwind utilities;
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f4f6fb;
-  color: #14213a;
-  --blue: #1956de;
-  --line: #e6eaf2;
+  background: var(--canvas);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -49,7 +47,7 @@ h3 {
   font-size: 18px;
 }
 p {
-  color: #485872;
+  color: var(--muted);
   margin: 8px 0;
   font-size: 15px;
   white-space: pre-wrap;
@@ -57,18 +55,16 @@ p {
 small,
 .labels {
   display: block;
-  color: #596981;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 500;
 }
 section {
-  background: white;
+  background: var(--card);
   border-radius: 21px;
   padding: 17px;
   margin: 14px 0;
-  box-shadow:
-    0 3px 14px #253c6607,
-    0 0 0 1px #182f5608;
+  box-shadow: var(--shadow);
   animation: enter 0.2s ease-out;
 }
 @keyframes enter {
@@ -111,7 +107,7 @@ button svg {
 }
 .wide,
 .marked {
-  background: #e5edff;
+  background: var(--tint);
   width: 100%;
   margin: 10px 0;
   min-height: 48px;
@@ -122,18 +118,18 @@ button svg {
   min-height: 40px;
 }
 .primary {
-  color: white;
+  color: var(--onAccent);
   background: var(--blue);
   box-shadow: 0 4px 10px #1854dc21;
 }
 .danger {
-  color: #c62a40;
+  color: var(--danger);
   background: transparent;
 }
 .entry {
   border-top: 1px solid var(--line);
   padding: 11px 0;
-  color: #22314b;
+  color: var(--ink);
   font-size: 15px;
   border-radius: 0;
 }
@@ -141,17 +137,17 @@ button svg {
   border: 0;
 }
 .gold {
-  color: #895600;
+  color: var(--gold);
   gap: 4px;
 }
 .gold svg {
-  color: #bd7800;
+  color: var(--medal);
   fill: #ffd15c;
 }
 .hero {
   background:
-    radial-gradient(ellipse at 115% -45%, #839aff, transparent 65%),
-    linear-gradient(115deg, #11234e, #1447b5);
+    radial-gradient(ellipse at 115% -45%, var(--glow), transparent 65%),
+    linear-gradient(115deg, var(--heroStart), var(--heroEnd));
   color: white;
   padding: 20px;
   border-radius: 24px;
@@ -163,13 +159,13 @@ button svg {
 .stats {
   justify-content: space-between;
   margin: 16px 0;
-  color: #53617b;
+  color: var(--muted);
   font-size: 13px;
 }
 .stats b,
 .day b {
   display: block;
-  color: #152341;
+  color: var(--ink);
   font-size: clamp(16px, 4.7vw, 22px);
   letter-spacing: -0.04em;
 }
@@ -193,7 +189,7 @@ button svg {
   margin-top: 5px;
 }
 .today b {
-  background: white;
+  background: var(--card);
   color: var(--blue);
 }
 .trained b {
@@ -205,7 +201,7 @@ header {
   position: sticky;
   z-index: 20;
   justify-content: space-between;
-  background: #f4f6fbf7;
+  background: var(--canvas);
   top: 0;
   padding: 7px 0;
 }
@@ -217,7 +213,7 @@ footer {
   transform: translateX(-50%);
   width: min(100%, 620px);
   padding: 0 0 env(safe-area-inset-bottom);
-  background: #fffffff7;
+  background: var(--card);
   box-shadow: 0 -1px 14px #1423410b;
 }
 footer:empty {
@@ -230,7 +226,7 @@ nav {
 nav button {
   flex-direction: column;
   gap: 2px;
-  color: #556680;
+  color: var(--muted);
   font-size: 12px;
   flex: 1;
   padding: 10px;
@@ -243,12 +239,12 @@ nav [aria-current] {
   color: var(--blue);
 }
 nav [aria-current] svg {
-  fill: #dfebff;
+  fill: var(--tint);
 }
 .resume,
 aside {
   width: 100%;
-  background: #102858;
+  background: var(--timer);
   color: white;
   border-radius: 0;
   padding: 8px 15px;
@@ -272,17 +268,17 @@ textarea {
   width: 100%;
   padding: 11px 10px;
   border-radius: 11px;
-  background: #edf1f8;
+  background: var(--field);
   font-size: 16px;
-  color: #132243;
+  color: var(--ink);
   scroll-margin: 110px 0 270px;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #63718a;
+  color: var(--muted);
 }
 label {
-  color: #465978;
+  color: var(--muted);
   font-size: 14px;
 }
 label input {
@@ -312,7 +308,7 @@ label.line input {
 .badge {
   height: 48px;
   width: 48px;
-  background: #eff4ff;
+  background: var(--badge);
   border-radius: 15px;
   flex: none;
   padding: 3px;
@@ -362,21 +358,21 @@ label.line input {
   font-weight: 650;
 }
 .row button:last-child {
-  color: #667692;
+  color: var(--muted);
 }
 .row [role="checkbox"] {
-  background: #e9eef7;
-  color: #62718b;
+  background: var(--field);
+  color: var(--muted);
 }
 .done {
-  background: #d7f8e6;
+  background: var(--done);
 }
 .done input {
-  background: #ffffff80;
+  background: var(--completed);
 }
 .done [role="checkbox"] {
-  background: #087843;
-  color: white;
+  background: var(--checked);
+  color: var(--onCheck);
 }
 .toast,
 [role="alert"] {
@@ -386,7 +382,7 @@ label.line input {
   right: 5%;
   margin: auto;
   max-width: 480px;
-  background: #112448;
+  background: var(--notice);
   color: white;
   padding: 16px;
   border-radius: 16px;
@@ -425,4 +421,96 @@ label.line input {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.appearance-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+.appearance-option + .appearance-option {
+  border-top: 1px solid var(--line);
+}
+.appearance-option input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.appearance-option svg {
+  color: var(--muted);
+}
+.appearance-option input:checked ~ svg {
+  color: var(--blue);
+}
+.appearance-option input:checked ~ span {
+  font-weight: 600;
+}
+:focus-visible,
+.appearance-option:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  width: min(340px, 90vw);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  margin: auto;
+  box-shadow: 0 12px 40px #0004;
+}
+dialog::backdrop {
+  background: #04091999;
+  backdrop-filter: blur(4px);
+}
+dialog p {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+dialog button {
+  background: var(--tint);
+}
+input,
+select,
+textarea {
+  accent-color: var(--blue);
+}
+input::file-selector-button {
+  background: var(--tint);
+  color: var(--blue);
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+}
+:root[data-theme="dark"] .done label,
+:root[data-theme="dark"] .done button:last-child {
+  color: #abebcd;
+}
+:root[data-theme="dark"] .row button:disabled {
+  opacity: 0.8;
+}
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .hero {
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .today b {
+  background: var(--ink);
+  color: var(--heroEnd);
+}
+progress::-webkit-progress-bar {
+  background: var(--heroStart);
+}
+progress::-webkit-progress-value {
+  background: #58ffb6;
 }

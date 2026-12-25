@@ -1,4 +1,5 @@
-﻿import { blank, copy, type Session, type Data } from "./types";
+import { ask } from "./dialog";
+import { blank, copy, type Session, type Data } from "./types";
 import { starters } from "./library";
 import { Summary } from "./History";
 import { totals } from "./math";
@@ -73,8 +74,8 @@ export function Workout({
                     </button>
                     <button
                       className="danger"
-                      onClick={() =>
-                        confirm("Delete routine?") &&
+                      onClick={async () =>
+                        (await ask("Delete routine?")) &&
                         save({ routines: xs.filter((x) => x !== w) })
                       }
                     >

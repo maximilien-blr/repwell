@@ -1,4 +1,6 @@
-﻿import type { ProfileProps } from "./App";
+import { ask, inform } from "./dialog";
+import { Appearance } from "./Appearance";
+import type { ProfileProps } from "./App";
 import { Numeric } from "./common";
 import { decode, encode } from "./storage";
 import { day } from "./stats";
@@ -15,30 +17,31 @@ export function Settings({ d, save, swap, demo, raw, notify }: ProfileProps) {
   }
   async function restore(file: File) {
     if (file.size > 10 * 1024 * 1024) {
-      alert("Backup exceeds the 10 MiB import limit. Data unchanged.");
+      inform("Backup exceeds the 10 MiB import limit. Data unchanged.");
       return;
     }
     try {
       const next = decode(await file.text());
       next.workouts.sort((a, b) => b.date - a.date);
       if (
-        confirm(
+        (await ask(
           "Replace all " +
             (demo ? "demo" : "personal") +
             " data, including any active workout, with this backup of " +
             next.workouts.length +
             " workouts?",
-        ) &&
+        )) &&
         save(next, true)
       )
         notify("Backup restored");
     } catch {
-      alert("Invalid or unsupported backup. Data unchanged.");
+      inform("Invalid or unsupported backup. Data unchanged.");
     }
   }
   return (
     <>
       <h1>Settings</h1>
+      <Appearance />
       <section>
         <label>
           Display name
